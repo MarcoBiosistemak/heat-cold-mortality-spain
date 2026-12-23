@@ -1,0 +1,53 @@
+ine_code,name,iso,ccaa,nuts3,tz,lat,lon,climate_zone,downslope_from_deg,galerna
+1,Araba/Álava,VI,PV,ES211,Europe/Madrid,42.85,-2.67,atlantic_transition,135-225,0
+2,Albacete,AB,CM,ES421,Europe/Madrid,38.99,-1.86,interior,,0
+3,Alicante/Alacant,A,VC,ES521,Europe/Madrid,38.35,-0.48,mediterranean,225-315,0
+4,Almería,AL,AN,ES611,Europe/Madrid,36.84,-2.46,mediterranean,,0
+5,Ávila,AV,CL,ES411,Europe/Madrid,40.66,-4.70,interior,,0
+6,Badajoz,BA,EX,ES431,Europe/Madrid,38.88,-6.97,southwest_interior,,0
+7,Illes Balears,PM,IB,ES531|ES532|ES533,Europe/Madrid,39.57,2.65,mediterranean,,0
+8,Barcelona,B,CT,ES511,Europe/Madrid,41.39,2.17,mediterranean,,0
+9,Burgos,BU,CL,ES412,Europe/Madrid,42.34,-3.70,interior,,0
+10,Cáceres,CC,EX,ES432,Europe/Madrid,39.47,-6.37,southwest_interior,,0
+11,Cádiz,CA,AN,ES612,Europe/Madrid,36.60,-6.15,southwest_interior,,0
+12,Castellón/Castelló,CS,VC,ES522,Europe/Madrid,39.99,-0.05,mediterranean,225-315,0
+13,Ciudad Real,CR,CM,ES422,Europe/Madrid,38.99,-3.93,interior,,0
+14,Córdoba,CO,AN,ES613,Europe/Madrid,37.89,-4.78,southwest_interior,,0
+15,A Coruña,C,GA,ES111,Europe/Madrid,43.36,-8.41,atlantic,,0
+16,Cuenca,CU,CM,ES423,Europe/Madrid,40.07,-2.13,interior,,0
+17,Girona,GI,CT,ES512,Europe/Madrid,41.98,2.82,mediterranean,,0
+18,Granada,GR,AN,ES614,Europe/Madrid,37.18,-3.60,interior,,0
+19,Guadalajara,GU,CM,ES424,Europe/Madrid,40.63,-3.17,interior,,0
+20,Gipuzkoa,SS,PV,ES212,Europe/Madrid,43.32,-1.98,atlantic,135-225,1
+21,Huelva,H,AN,ES615,Europe/Madrid,37.26,-6.95,southwest_interior,,0
+22,Huesca,HU,AR,ES241,Europe/Madrid,42.14,-0.41,interior,,0
+23,Jaén,J,AN,ES616,Europe/Madrid,37.78,-3.79,southwest_interior,,0
+24,León,LE,CL,ES413,Europe/Madrid,42.60,-5.57,interior,,0
+25,Lleida,L,CT,ES513,Europe/Madrid,41.62,0.62,interior,,0
+26,La Rioja,LO,RI,ES230,Europe/Madrid,42.47,-2.45,interior,,0
+27,Lugo,LU,GA,ES112,Europe/Madrid,43.01,-7.56,atlantic,,0
+28,Madrid,M,MD,ES300,Europe/Madrid,40.42,-3.70,interior,,0
+29,Málaga,MA,AN,ES617,Europe/Madrid,36.72,-4.42,mediterranean,300-30,0
+30,Murcia,MU,MC,ES620,Europe/Madrid,37.99,-1.13,mediterranean,225-315,0
+31,Navarra,NA,NC,ES220,Europe/Madrid,42.81,-1.64,atlantic_transition,135-225,0
+32,Ourense,OR,GA,ES113,Europe/Madrid,42.34,-7.86,atlantic,,0
+33,Asturias,O,AS,ES120,Europe/Madrid,43.36,-5.85,atlantic,135-225,1
+34,Palencia,P,CL,ES414,Europe/Madrid,42.01,-4.53,interior,,0
+35,Las Palmas,GC,CN,ES704|ES705|ES708,Atlantic/Canary,28.12,-15.43,canarias,45-135,0
+36,Pontevedra,PO,GA,ES114,Europe/Madrid,42.30,-8.70,atlantic,,0
+37,Salamanca,SA,CL,ES415,Europe/Madrid,40.97,-5.66,interior,,0
+38,Santa Cruz de Tenerife,TF,CN,ES703|ES706|ES707|ES709,Atlantic/Canary,28.46,-16.25,canarias,45-135,0
+39,Cantabria,S,CB,ES130,Europe/Madrid,43.46,-3.80,atlantic,135-225,1
+40,Segovia,SG,CL,ES416,Europe/Madrid,40.95,-4.12,interior,,0
+41,Sevilla,SE,AN,ES618,Europe/Madrid,37.39,-5.98,southwest_interior,,0
+42,Soria,SO,CL,ES417,Europe/Madrid,41.76,-2.46,interior,,0
+43,Tarragona,T,CT,ES514,Europe/Madrid,41.12,1.25,mediterranean,,0
+44,Teruel,TE,AR,ES242,Europe/Madrid,40.34,-1.11,interior,,0
+45,Toledo,TO,CM,ES425,Europe/Madrid,39.86,-4.02,interior,,0
+46,Valencia/València,V,VC,ES523,Europe/Madrid,39.47,-0.38,mediterranean,225-315,0
+47,Valladolid,VA,CL,ES418,Europe/Madrid,41.65,-4.72,interior,,0
+48,Bizkaia,BI,PV,ES213,Europe/Madrid,43.26,-2.93,atlantic,135-225,1
+49,Zamora,ZA,CL,ES419,Europe/Madrid,41.50,-5.75,interior,,0
+50,Zaragoza,Z,AR,ES243,Europe/Madrid,41.65,-0.88,interior,,0
+51,Ceuta,CE,CE,ES630,Europe/Madrid,35.89,-5.32,mediterranean,,0
+52,Melilla,ML,ML,ES640,Europe/Madrid,35.29,-2.94,mediterranean,,0
