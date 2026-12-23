@@ -1,0 +1,184 @@
+# Ministerio de Sanidad, earlier Anexo II (year not printed; thresholds before the 2026 update) (accessed 22 December 2026)
+province;zone;thr
+Almería;Valle del Almanzora y Los Vélez;35,1
+Almería;Nacimiento y Campo de Tabernas;35,6
+Almería;Poniente y Almería capital;32,8
+Almería;Levante almeriense;35
+Cádiz;Grazalema;38,8
+Cádiz;Campiña gaditana;39,5
+Cádiz;Litoral gaditano;34,7
+Cádiz;Estrecho;32,2
+Córdoba;Sierra y Pedroches;39
+Córdoba;Campiña cordobesa;40,4
+Córdoba;Subbética cordobesa;39,1
+Granada;Cuenca del Genil;38,8
+Granada;Guadix y Baza;36,5
+Granada;Nevada y Alpujarras;32,8
+Granada;Costa granadina;34,7
+Huelva;Aracena;38,4
+Huelva;Andévalo y Condado;39,7
+Huelva;Litoral de Huelva;36,3
+Jaén;Morena y Condado;40
+Jaén;Cazorla y Segura;37,9
+Jaén;Valle del Guadalquivir de Jaén;39,8
+Jaén;Capital y Montes de Jaén;35,6
+Málaga;Antequera;40
+Málaga;Málaga-Ronda;35,2
+Málaga;Sol y Guadalhorce;32,1
+Málaga;Axarquía;34
+Sevilla;Sierra norte de Sevilla;40
+Sevilla;Campiña sevillana;38,9
+Sevilla;Sierra sur de Sevilla;38
+Huesca;Pirineo oscense;30,6
+Huesca;Centro de Huesca;33,2
+Huesca;Sur de Huesca;36,4
+Teruel;Albarracín y Jiloca;32,8
+Teruel;Gúdar y Maestrazgo;31,2
+Teruel;Bajo Aragón de Teruel;35,7
+Zaragoza;Cinco Villas de Zaragoza;35,5
+Zaragoza;Ibérica zaragozana;36,2
+Zaragoza;Ribera del Ebro de Zaragoza;37
+Santa Cruz de Tenerife;Cumbres de La Palma;35
+Santa Cruz de Tenerife;Este de La Palma;30,2
+Santa Cruz de Tenerife;Oeste de La Palma;35,2
+Santa Cruz de Tenerife;La Gomera;33
+Santa Cruz de Tenerife;El Hierro;31,5
+Santa Cruz de Tenerife;Norte de Tenerife;31,5
+Santa Cruz de Tenerife;Área metropolitana de tenerife;30,9
+Santa Cruz de Tenerife;Este, sur y oeste de Tenerife;33,9
+Palmas, Las;Norte de Gran Canaria;32,4
+Palmas, Las;Cumbres de Gran Canaria;33,2
+Palmas, Las;Este, sur y oeste de Gran Canaria;34
+Palmas, Las;Lanzarote;34,4
+Palmas, Las;Fuerteventura;34
+Cantabria;Litoral cántabro;26,1
+Cantabria;Liébana;26
+Cantabria;Centro y valle de Villaverde;27,6
+Cantabria;Cantabria del Ebro;33
+Albacete;La mancha albaceteña;36,5
+Albacete;Alcaraz y segura;37,7
+Albacete;Hellín y Almansa;37,9
+Ciudad Real;Montes del norte y Anchuras;38
+Ciudad Real;La Mancha de Ciudad Real;38,8
+Ciudad Real;Valle del Guadiana;37,6
+Ciudad Real;Sierras de Alcudia y madrona;39
+Cuenca;Alcarria conquense;36
+Cuenca;Serranía de Cuenca;36,6
+Cuenca;La Mancha conquense;38,3
+Guadalajara;Serranía de Guadalajara;34,4
+Guadalajara;Parameras de Molina;33,8
+Guadalajara;Alcarria de Guadalajara;36,9
+Toledo;Sierra de San Vicente;36,7
+Toledo;Valle del Tajo;39,4
+Toledo;Montes de Toledo;37,3
+Toledo;La Mancha toledana;38,9
+Ávila;Meseta de Ávila;35,8
+Ávila;Sistema Central de Ávila;32,7
+Ávila;Sur de Ávila;38,2
+Burgos;Cordillera Cantábrica de Burgos;30,5
+Burgos;Norte de Burgos;34,5
+Burgos;Condado de Treviño;33,3
+Burgos;Meseta de Burgos;34
+Burgos;Ibérica de Burgos;32,2
+León;Cordillera Cantábrica de León;31,6
+León;Bierzo de León;35,6
+León;Meseta de León;32,2
+Palencia;Cordillera Cantábrica de Palencia;28,5
+Palencia;Meseta de Palencia;32,8
+Salamanca;Meseta de Salamanca;34
+Salamanca;Sistema Central de Salamanca;32,5
+Salamanca;Sur Salamanca;34,5
+Segovia;Meseta de Segovia;35,4
+Segovia;Sistema Central de Segovia;31
+Soria;Ibérica de Soria;32,2
+Soria;Meseta de Soria;34,5
+Soria;Sistema Central de Soria;33
+Valladolid;Meseta de Valladolid;36
+Zamora;Sanabria;30,9
+Zamora;Meseta de Zamora;34,1
+Barcelona;Prepirineo de Barcelona;34,5
+Barcelona;Depresión central de Barcelona;32,7
+Barcelona;Prelitoral de Barcelona;33,3
+Barcelona;Litoral de Barcelona;30,4
+Girona;Pirineo de Girona;30,3
+Girona;Prelitoral de Girona;33,3
+Girona;Ampurdán;32,9
+Girona;Litoral sur de Girona;30,8
+Lleida;Valle de Arán;28,6
+Lleida;Pirieno de Lleida;28,6
+Lleida;Depresión central de Lleida;36
+Tarragona;Depresión central de Tarragona;35,5
+Tarragona;Prelitoral norte de Tarragona;32,9
+Tarragona;Litoral norte de Tarragona;31,5
+Tarragona;Litoral sur de Tarragona;33
+Tarragona;Prelitoral sur de Tarragona;34,2
+Ceuta;Ceuta;33,9
+Melilla;Melilla;33,4
+Madrid;Sierra de Madrid;34,1
+Madrid;Metropolitana y Henares;35,9
+Madrid;Sur, Vegas y Oeste;35,3
+Navarra;Vertiente cantábrica de Navarra;29,8
+Navarra;Centro de Navarra;31,9
+Navarra;Pirineo navarro;31
+Navarra;Ribera del Ebro de Navarra;34,1
+Alicante;Litoral norte de Alicante;35
+Alicante;Interior de Alicante;35,2
+Alicante;Litoral sur de Alicante;35,2
+Castellón;Interior norte de Castellón;29,9
+Castellón;Litoral norte de Castellón;34,1
+Castellón;Interior sur de Castellón;34,2
+Castellón;Litoral sur de Castellón;32,1
+Valencia;Interior norte de Valencia;36,1
+Valencia;Litoral norte de Valencia;34,7
+Valencia;Interior sur de Valencia;38,1
+Valencia;Litoral sur de Valencia;33,5
+Badajoz;Vegas del Guadiana;39,1
+Badajoz;La Siberia extremeña;39,7
+Badajoz;Barros y Serena;38,7
+Badajoz;Sur de Badajoz;38,5
+Cáceres;Norte de Cáceres;36,3
+Cáceres;Tajo y Alagón;37,4
+Cáceres;Meseta cacereña;36,3
+Cáceres;Villuercas y Montánchez;38,3
+Coruña, A;Noroeste de A Coruña;26,6
+Coruña, A;Oeste de A Coruña;26
+Coruña, A;Interior de A Coruña;29,9
+Coruña, A;Suroeste de A Coruña;29,9
+Lugo;A Mariña;25,5
+Lugo;Centro de Lugo;32,6
+Lugo;Montaña de Lugo;30,9
+Lugo;Sur de Lugo;37,1
+Ourense;Noroeste de Ourense;36,5
+Ourense;Miño de Ourense;37,5
+Ourense;Sur de Ourense;33,5
+Ourense;Montaña de Ourense;33,5
+Ourense;Valdeorras;35,2
+Pontevedra;Rias Baixas;29,5
+Pontevedra;Interior de Pontevedra;33,3
+Pontevedra;Miño de Pontevedra;31,1
+Baleares;Ibiza y Formentera;33,1
+Baleares;Sierra Tramontana;33,9
+Baleares;Norte y nordeste de Mallorca;34,8
+Baleares;Interior de Mallorca;35,9
+Baleares;Sur de Mallorca;34,4
+Baleares;Levante mallorquín;34,3
+Baleares;Menorca;32,2
+Rioja, La;Ribera del Ebro de La Rioja;34,2
+Rioja, La;Ibérica riojana;31,9
+Álava;Cuenca del Nervión;32,5
+Álava;Llanada alavesa;32,2
+Álava;Rioja alavesa;34,8
+Gipuzkoa;Gipuzkoa litoral;31
+Gipuzkoa;Gipuzkoa interior;33,3
+Bizkaia;Bizkaia litoral;30,2
+Bizkaia;Bizkaia interior;32,9
+Asturias;Litoral occidental asturiano;23,9
+Asturias;Litoral oriental asturiano;23,9
+Asturias;Suroccidental asturiana;28,2
+Asturias;Central y Valles Mineros;28,5
+Asturias;Cordillera y Picos de Europa;26
+Murcia;Altiplano de Murcia;37,8
+Murcia;Noroeste de Murcia;37,2
+Murcia;Vega del Segura;37,5
+Murcia;Valle del Guadalentín, Lorca y Águilas;35,2
+Murcia;Campo de Cartagena y Mazarrón;33,3

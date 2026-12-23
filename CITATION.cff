@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper it belongs to and this repository."
+title: "Deaths from heat and cold in Spain: code and data"
+type: software
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/MarcoBiosistemak/heat-cold-mortality-spain"
+authors:
+  - family-names: "Capó"
+    given-names: "Marco"
+    affiliation: "Biosistemak Institute for Health Systems Research, Bilbao, Spain"
+  - family-names: "Fullaondo"
+    given-names: "Ane"
+    affiliation: "Biosistemak Institute for Health Systems Research, Bilbao, Spain; RICAPPS, Spain"

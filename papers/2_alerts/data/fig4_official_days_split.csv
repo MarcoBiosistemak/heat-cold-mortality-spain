@@ -1,0 +1,4 @@
+days,n,excess,excess_lo,excess_hi,heat,heat_lo,heat_hi
+Chosen by both,213,3.32,2.1,4.32,7.81,6.82,8.61
+Official rule only,224,0.28,-0.72,1.26,5.38,4.64,6.13
+Forecast only,224,1.16,0.07,2.1,2.68,2.02,3.27

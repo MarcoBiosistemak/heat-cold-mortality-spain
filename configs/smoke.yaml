@@ -1,0 +1,72 @@
+# Smoke mode: 2 provinces x 2 years, tiny model settings. Merged on top of default.yaml by --smoke.
+# With --synthetic every download is replaced by generated files with the real layouts (sandbox/CI).
+paths:
+  data_root: ${HEATMORT_DATA:-/scratch/${USER}/heatmort_data}/smoke
+provinces: [48, 41]          # Bizkaia (Atlantic, Basque) and Sevilla (hot interior)
+years:
+  start: 2018
+  end: 2019
+folds:
+  test_years: [2019]
+  min_train_years: 1
+covid:
+  stress:                    # only the code path in smoke (no COVID years): 2019 frozen on 2018
+    train_years: [2018]
+    test_years: [2019]
+    min_train_years: 1
+    n_sim: 50
+sources:
+  era5land:
+    boxes:
+      _replace: true
+      smoke: [43.6, -6.6, 37.0, -2.4]
+  era5:
+    boxes:
+      _replace: true
+  tigge:
+    years: [2019]
+    members: 4
+dlnm:
+  n_sim: 100
+  sensitivity_n_sim: 50
+models:
+  gbm:
+    n_estimators: 150
+    early_stopping_rounds: 20
+    n_boot: 2
+    shap_sample: 500
+  ebm:
+    max_bins: 32
+    interactions: 2
+  automl:
+    max_iter: 6
+  deep:
+    max_steps: 15
+    input_size: 28
+    horizon: 7
+    batch_size: 4
+forecast:
+  horizons: [1, 3, 7]
+  n_sim: 20
+validation:
+  sim:
+    n_rep: 2
+    provinces_per_rep: 2
+    years: [2018, 2019]
+  n_boot: 50
+basque:
+  provinces: [48]
+  compare_mediterranean: [41]
+projections:                 # synthetic: 2 GCMs, 2 SSPs; real smoke: one small CDS request validates the request format
+  models: [mpi_esm1_2_lr, mri_esm2_0]
+  experiments: [ssp2_4_5, ssp5_8_5]
+  variables:
+    _replace: true
+    tas: near_surface_air_temperature
+  year_chunks: [[2015, 2100]]
+  periods: [[2041, 2060], [2081, 2100]]
+  min_models: 1
+  n_sim: 50
+epi:
+  curve_n_sim: 50
+  cluster_draws: 20

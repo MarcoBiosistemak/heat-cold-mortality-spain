@@ -1,0 +1,177 @@
+zone_code,zone,province,official_threshold,temperature_risk_1_20,gap_risk_1_20
+610401,Valle de Almanzora y los Vélez,Almería,35.5,36.5,-1.0
+610402,Nacimiento y Campo de Tabernas,Almería,34.6,35.0,-0.4
+610403,Poniente y Almería Capital,Almería,32.2,,
+610404,Levante almeriense,Almería,30.8,31.5,-0.7
+611101,Grazalema,Cádiz,39.0,,
+611102,Campiña gaditana,Cádiz,35.9,41.0,-5.1
+611103,Litoral gaditano,Cádiz,36.1,36.0,0.1
+611104,Estrecho,Cádiz,29.1,32.0,-2.9
+611401,Sierra y Pedroches,Córdoba,38.2,38.5,-0.3
+611402,Campiña cordobesa,Córdoba,41.3,42.0,-0.7
+611403,Subbética cordobesa,Córdoba,41.3,37.0,4.3
+611801,Cuenca del Genil,Granada,38.4,39.5,-1.1
+611802,Guadix y Baza,Granada,37.0,40.0,-3.0
+611803,Nevada y Alpujarras,Granada,35.0,35.0,0.0
+611804,Costa granadina,Granada,30.9,,
+612101,Aracena,Huelva,37.8,38.0,-0.2
+612102,Andévalo y Condado,Huelva,36.9,39.0,-2.1
+612103,Litoral de Huelva,Huelva,34.8,34.0,0.8
+612301,Morena y Condado,Jaén,41.1,40.0,1.1
+612302,Cazorla y Segura,Jaén,38.8,38.5,0.3
+612303,Valle de Guadalquivir de Jaén,Jaén,38.5,38.0,0.5
+612304,Capital y Montes de Jaén,Jaén,36.5,37.0,-0.5
+612901,Antequera,Málaga,38.1,42.0,-3.9
+612902,Ronda,Málaga,37.1,37.0,0.1
+612903,Sol y Guadalhorce,Málaga,30.6,37.0,-6.4
+612904,Axarquía,Málaga,32.7,35.0,-2.3
+614101,Sierra norte de Sevilla,Sevilla,38.9,36.5,2.4
+614102,Campiña sevillana,Sevilla,41.5,40.0,1.5
+614103,Sierra sur de Sevilla,Sevilla,38.3,39.0,-0.7
+622201,Pirineo oscense,Huesca,35.4,33.0,2.4
+622202,Centro de Huesca,Huesca,36.4,35.5,0.9
+622203,Sur de Huesca,Huesca,37.3,36.0,1.3
+624401,Albarracín y Jiloca,Teruel,35.4,35.5,-0.1
+624402,Gúdar y Maestrazgo,Teruel,36.2,32.0,4.2
+624403,Bajo Aragón de Teruel,Teruel,39.7,36.0,3.7
+625001,Cinco Villas de Zaragoza,Zaragoza,35.8,36.0,-0.2
+625002,Ibérica zaragozana,Zaragoza,36.6,36.5,0.1
+625003,Ribera del Ebro de Zaragoza,Zaragoza,37.9,38.0,-0.1
+633301,Litoral occidental asturiano,Asturias,27.0,,
+633302,Litoral oriental asturiano,Asturias,25.7,,
+633303,Suroccidental asturiana,Asturias,27.7,28.0,-0.3
+633304,Central y Valles mineros,Asturias,28.3,31.0,-2.7
+633305,Cordillera y Picos de Europa,Asturias,28.5,32.0,-3.5
+645301,Ibiza y Formentera,Illes Balears,34.8,34.0,0.8
+645401,Sierra Tramontana,Illes Balears,36.6,,
+645402,Norte y nordeste de Mallorca,Illes Balears,36.6,,
+645403,Interior de Mallorca,Illes Balears,37.0,,
+645404,Sur de Mallorca,Illes Balears,35.6,,
+645405,Levante mallorquín,Illes Balears,33.8,,
+645501,Menorca,Illes Balears,32.4,,
+659001,Norte de Gran Canaria,Las Palmas,27.3,,
+659003,Cumbres de Gran Canaria,Las Palmas,33.3,,
+659004,"Este, sur y oeste de Gran Canaria",Las Palmas,29.2,,
+659101,Lanzarote,Las Palmas,28.5,,
+659201,Fuerteventura,Las Palmas,31.1,,
+659302,Cumbres de La Palma,Santa Cruz de Tenerife,35.2,,
+659303,Este de La Palma,Santa Cruz de Tenerife,28.0,,
+659304,Oeste de La Palma,Santa Cruz de Tenerife,29.6,,
+659401,La Gomera,Santa Cruz de Tenerife,33.4,,
+659501,El Hierro,Santa Cruz de Tenerife,33.1,,
+659601,Norte de Tenerife,Santa Cruz de Tenerife,29.5,,
+659602,Área metropolitana de Tenerife,Santa Cruz de Tenerife,30.7,,
+659603,"Este, sur y oeste de Tenerife",Santa Cruz de Tenerife,32.2,,
+663901,Litoral cántabro,Cantabria,26.7,29.0,-2.3
+663902,Liébana,Cantabria,31.4,32.0,-0.6
+663903,Centro y valle de Villaverde,Cantabria,31.2,35.0,-3.8
+663904,Cantabria del Ebro,Cantabria,32.5,,
+670501,Meseta de Ávila,Ávila,34.4,33.0,1.4
+670502,Sistema Central de Ávila,Ávila,32.7,31.5,1.2
+670503,Sur de Ávila,Ávila,39.4,36.0,3.4
+670901,Cordillera Cantábrica de Burgos,Burgos,32.2,30.0,2.2
+670902,Norte de Burgos,Burgos,36.4,33.5,2.9
+670904,Meseta de Burgos,Burgos,35.6,34.0,1.6
+670905,Ibérica de Burgos,Burgos,33.4,32.0,1.4
+672401,Cordillera Cantábrica de León,León,32.2,23.0,9.2
+672402,Bierzo de León,León,35.1,34.5,0.6
+672403,Meseta de León,León,33.5,31.0,2.5
+673401,Cordillera Cantábrica de Palencia,Palencia,32.0,31.0,1.0
+673402,Meseta de Palencia,Palencia,33.8,33.0,0.8
+673701,Meseta de Salamanca,Salamanca,34.7,34.0,0.7
+673702,Sistema Central de Salamanca,Salamanca,31.1,23.5,7.6
+674001,Meseta de Segovia,Segovia,36.3,33.0,3.3
+674002,Sistema Central de Segovia,Segovia,33.3,28.0,5.3
+674201,Ibérica de Soria,Soria,34.4,32.5,1.9
+674202,Meseta de Soria,Soria,37.7,33.0,4.7
+674203,Sistema Central de Soria,Soria,36.4,33.5,2.9
+674701,Meseta de Valladolid,Valladolid,35.3,33.0,2.3
+674901,Sanabria,Zamora,31.9,30.5,1.4
+674902,Meseta de Zamora,Zamora,35.6,34.5,1.1
+680201,La Mancha albaceteña,Albacete,38.8,35.5,3.3
+680202,Alcaraz y Segura,Albacete,35.4,36.5,-1.1
+680203,Hellín y Almansa,Albacete,37.9,35.0,2.9
+681301,Montes del norte y Anchuras,Ciudad Real,38.5,37.0,1.5
+681302,La Mancha de Ciudad Real,Ciudad Real,40.1,37.0,3.1
+681303,Valle del Guadiana,Ciudad Real,38.1,37.0,1.1
+681304,Sierras de Alcudia y Madrona,Ciudad Real,39.7,36.0,3.7
+681602,Serranía de Cuenca,Cuenca,34.4,34.5,-0.1
+681603,La Mancha conquense,Cuenca,37.0,35.5,1.5
+681901,Serranía de Guadalajara,Guadalajara,36.4,32.0,4.4
+681902,Parameras de Molina,Guadalajara,35.1,32.0,3.1
+681903,Alcarria de Guadalajara,Guadalajara,36.8,35.0,1.8
+684502,Valle del Tajo,Toledo,39.8,37.0,2.8
+684503,Montes de Toledo,Toledo,37.4,34.0,3.4
+684504,La Mancha toledana,Toledo,38.2,36.0,2.2
+690802,Depresión central de Barcelona,Barcelona,34.1,35.0,-0.9
+690803,Prelitoral de Barcelona,Barcelona,33.2,33.0,0.2
+690804,Litoral de Barcelona,Barcelona,30.3,32.0,-1.7
+691701,Pirineo de Girona,Girona,31.3,31.0,0.3
+691702,Prelitoral de Girona,Girona,32.5,35.0,-2.5
+691703,Ampurdán,Girona,32.5,34.0,-1.5
+691704,Litoral sur de Girona,Girona,30.4,32.0,-1.6
+692501,Valle de Arán,Lleida,32.9,34.0,-1.1
+692502,Pirineo de Lleida,Lleida,34.2,35.0,-0.8
+692503,Depresión central de Lleida,Lleida,37.7,38.0,-0.3
+694301,Depresión central de Tarragona,Tarragona,34.0,37.0,-3.0
+694302,Prelitoral norte de Tarragona,Tarragona,34.2,36.0,-1.8
+694303,Litoral norte de Tarragona,Tarragona,34.4,35.0,-0.6
+694305,Prelitoral sur de Tarragona,Tarragona,34.1,38.0,-3.9
+700601,Vegas Del Guadiana,Badajoz,41.3,39.5,1.8
+700602,La Siberia extremeña,Badajoz,40.3,40.0,0.3
+700603,Barros y Serena,Badajoz,39.9,38.0,1.9
+700604,Sur de Badajoz,Badajoz,39.7,38.5,1.2
+701001,Norte de Cáceres,Cáceres,38.2,35.0,3.2
+701002,Tajo y Alagón,Cáceres,39.6,39.0,0.6
+701003,Meseta cacereña,Cáceres,39.3,37.5,1.8
+701004,Villuercas y Montánchez,Cáceres,37.6,36.5,1.1
+711501,Noroeste de A Coruña,A Coruña,27.8,28.0,-0.2
+711502,Oeste de A Coruña,A Coruña,32.2,27.0,5.2
+711503,Interior de A Coruña,A Coruña,31.3,33.5,-2.2
+711504,Suroeste de A Coruña,A Coruña,33.7,36.0,-2.3
+712701,A Mariña,Lugo,28.3,,
+712702,Centro de Lugo,Lugo,33.6,34.0,-0.4
+712703,Montaña de Lugo,Lugo,30.1,31.0,-0.9
+712704,Sur de Lugo,Lugo,36.8,37.0,-0.2
+713201,Noroeste de Ourense,Ourense,37.3,36.5,0.8
+713202,Miño de Ourense,Ourense,38.3,39.0,-0.7
+713203,Sur de Ourense,Ourense,38.6,36.0,2.6
+713204,Montaña de Ourense,Ourense,31.4,33.0,-1.6
+713205,Valdeorras,Ourense,39.2,37.0,2.2
+713601,Rías Baixas,Pontevedra,33.0,,
+713602,Interior de Pontevedra,Pontevedra,31.0,,
+713603,Miño de Pontevedra,Pontevedra,38.3,,
+722801,Sierra de Madrid,Madrid,35.8,32.0,3.8
+722802,Metropolitana y Henares,Madrid,37.4,36.5,0.9
+722803,"Sur, Vegas y Oeste",Madrid,39.2,38.0,1.2
+733001,Altiplano de Murcia,Murcia,37.7,37.5,0.2
+733002,Noroeste de Murcia,Murcia,38.0,39.0,-1.0
+733003,Vega del Segura,Murcia,38.2,39.0,-0.8
+733004,"Valle del Guadalentín, Lorca y Águilas",Murcia,35.2,34.5,0.7
+733005,Campo de Cartagena y Mazarrón,Murcia,33.4,33.5,-0.1
+743101,Vertiente cantábrica de Navarra,Navarra,31.1,35.5,-4.4
+743102,Centro de Navarra,Navarra,36.0,35.0,1.0
+743103,Pirineo navarro,Navarra,32.2,32.0,0.2
+743104,Ribera del Ebro de Navarra,Navarra,36.9,37.5,-0.6
+750101,Cuenca del Nervión,Araba/Álava,30.9,33.0,-2.1
+750102,Llanada alavesa,Araba/Álava,33.4,34.0,-0.6
+750103,Rioja alavesa,Araba/Álava,33.5,34.5,-1.0
+752001,Gipuzkoa litoral,Gipuzkoa,25.7,32.0,-6.3
+752002,Gipuzkoa interior,Gipuzkoa,34.3,33.5,0.8
+754801,Bizkaia litoral,Bizkaia,26.4,,
+754802,Bizkaia interior,Bizkaia,32.6,35.5,-2.9
+762601,Ribera del Ebro de La Rioja,La Rioja,35.2,36.0,-0.8
+762602,Ibérica riojana,La Rioja,27.9,30.0,-2.1
+770301,Litoral norte de Alicante,Alicante/Alacant,36.1,35.0,1.1
+770302,Interior de Alicante,Alicante/Alacant,36.6,36.0,0.6
+770303,Litoral sur de Alicante,Alicante/Alacant,34.2,34.0,0.2
+771201,Interior norte de Castellón,Castellón/Castelló,30.7,32.0,-1.3
+771202,Litoral norte de Castellón,Castellón/Castelló,32.7,35.0,-2.3
+771203,Interior sur de Castellón,Castellón/Castelló,34.9,35.0,-0.1
+771204,Litoral sur de Castellón,Castellón/Castelló,32.3,34.5,-2.2
+774601,Interior norte de Valencia,Valencia/València,36.9,,
+774602,Litoral norte de Valencia,Valencia/València,34.2,35.5,-1.3
+774603,Interior sur de Valencia,Valencia/València,38.0,40.0,-2.0
+774604,Litoral sur de Valencia,Valencia/València,34.8,35.0,-0.2
+785101,Ceuta,Ceuta,34.0,,
+795201,Melilla,Melilla,33.6,,

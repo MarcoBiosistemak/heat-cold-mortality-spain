@@ -1,0 +1,11 @@
+label,kind,excess,excess_lo,excess_hi,excess3,excess3_lo,excess3_hi,heat,heat_lo,heat_hi,excess_weekday_not_matched
+Official threshold,rule,1.758,0.703,2.796,6.601,4.339,8.661,6.562,5.941,7.143,1.758
+The hottest days,simple,1.932,0.877,3.001,6.954,4.62,9.272,6.724,6.099,7.315,1.876
+"Recent deaths
+and season",simple,-0.355,-0.88,0.199,-0.505,-1.825,0.887,2.469,1.833,3.104,0.952
+"Temperature and
+recent deaths",simple,1.133,0.159,2.125,4.106,1.881,6.398,5.013,4.18,5.842,2.035
+"Forecast of deaths
+(machine learning)",forecast,2.153,1.145,2.995,6.568,4.32,8.368,5.615,4.807,6.318,2.889
+"Forecast of deaths
+(statistical)",forecast,2.21,1.117,3.033,6.334,3.804,8.252,5.181,4.346,5.851,2.92

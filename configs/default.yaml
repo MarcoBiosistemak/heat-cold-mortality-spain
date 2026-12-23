@@ -1,0 +1,390 @@
+# heatmort — default configuration (full run). Every key can be overridden on the command line:
+#   heatmort <command> --config configs/default.yaml --set years.end=2025 --set models.gbm.n_boot=10
+# Smoke mode (--smoke) merges configs/smoke.yaml on top of this file.
+
+project: heatmort
+paths:
+  # all data/outputs live on /scratch (visible from compute nodes); ${VAR} and ~ are expanded
+  data_root: ${HEATMORT_DATA:-/scratch/${USER}/heatmort_data}
+  raw: ${data_root}/raw            # transient downloads (deleted after aggregation unless keep_raw)
+  interim: ${data_root}/interim    # province-level exposure parquet (one file per year), static inputs
+  panel: ${data_root}/panel        # the analysis panel (one parquet per subgroup set)
+  outputs: ${data_root}/outputs    # model outputs, metrics (consolidated parquet), figures
+  report: ${data_root}/report      # final report (markdown + html + figures zip)
+  logs: ${data_root}/logs
+
+years:
+  start: 2015          # MoMo starts 2015-01-01
+  end: 2026            # last (partial) year; days within provisional_days of the download are dropped
+  exposure_spinup_days: 45   # exposures are downloaded from (start - spinup) for the 21-day lags
+
+provinces: all         # or a list of INE codes, e.g. [1, 20, 48, 41]
+
+covid:
+  mode: exclude        # exclude | model | include  (main analyses)
+  years: [2020, 2021, 2022]
+  stress:              # COVID stress test (heatmort covid): pre-pandemic models applied to every later year
+    train_years: [2015, 2016, 2017, 2018, 2019]   # a test year <= 2019 is trained on the years before it
+    test_years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]   # 2018-19 = normal-year reference
+    targets: [allcause, allcause_adj, noncovid]  # all-cause | all-cause adjusted for COVID deaths | all-cause minus COVID deaths
+    df_time_per_year: 12   # flexible baseline in the test year (waves); the temperature term stays frozen
+    models: [dlnm, gbm]
+    n_sim: 500             # Monte Carlo draws for the summer-2022 attribution CI
+    subgroups: [all]
+
+storage:
+  # budget for files under data_root: Atlas beegfs ~20 k chunk files (binding); Hyperion 10 M files (a tidiness
+  # guard). slurms/modules.sh exports HEATMORT_MAX_FILES per site (500000 on Hyperion, 20000 on Atlas).
+  max_files: ${HEATMORT_MAX_FILES:-500000}
+  keep_raw: false      # true: keep every raw download
+  # raw downloads kept anyway (≈ 30 GB on Hyperion): population weights can then be refined and the province
+  # series recomputed with `heatmort exposures --reaggregate`, without downloading again. CAMS/TIGGE are not kept.
+  keep_raw_sources: [era5land, era5, utci, census_grid, ghsl, gisco]
+  warn_fraction: 0.8
+
+sources:
+  momo:
+    urls:              # tried in order; the first whose header matches is used
+      - https://momo.isciii.es/public/momo/data
+    panel_url: https://momo.isciii.es/panel_momo/   # scraped for the "aquí ... CSV" link if the urls fail
+    provisional_days: 60     # MoMo corrects the last 28 days for reporting delay and revises them
+    timeout_s: 600
+  copernicus:
+    cds_url: https://cds.climate.copernicus.eu/api
+    ads_url: https://ads.atmosphere.copernicus.eu/api
+    ecds_url: https://ecds.ecmwf.int/api
+    # keys: ~/.cdsapirc (CDS), ~/.adsapirc (ADS), ~/.ecdsapirc (ECDS) — each with "url:" and "key:" lines;
+    # the same personal token works for all three (accept each dataset licence on the web first)
+    max_parallel_requests: 2   # be polite: CDS queues per user
+    retry: 4
+    retry_wait_s: 120
+  era5land:
+    dataset: reanalysis-era5-land
+    variables: [2m_temperature, 2m_dewpoint_temperature, 10m_u_component_of_wind, 10m_v_component_of_wind]
+    boxes:             # N, W, S, E — ONE request per month (the CDS queue, not the volume, sets the pace)
+      spain: [44.0, -18.3, 27.5, 4.6]     # peninsula, Balearics, Ceuta, Melilla and the Canaries
+      # in earlier versions: iberia [44.0, -9.6, 35.1, 4.6] + canarias [29.5, -18.3, 27.5, -13.3] (2 requests per month);
+      # same 0.1° cells, so the province series are identical (tested); months already done are not redone
+  era5:                # 0.25° ERA5 fallback for provinces with too few ERA5-Land land cells (Ceuta, Melilla)
+    dataset: reanalysis-era5-single-levels
+    variables: [2m_temperature, 2m_dewpoint_temperature, 10m_u_component_of_wind, 10m_v_component_of_wind]
+    boxes:
+      ceuta_melilla: [36.1, -5.6, 35.1, -2.7]
+    min_weight_coverage: 0.5   # use ERA5 when ERA5-Land land cells hold < 50% of the province population
+  utci:
+    enabled: true
+    dataset: derived-utci-historical
+    version: "1_1"
+    product_type: consolidated_dataset
+  cams:
+    enabled: true
+    dataset: cams-europe-air-quality-reanalyses
+    variables: [ozone, particulate_matter_2.5um, particulate_matter_10um, nitrogen_dioxide]
+    model: ensemble
+    level: "0"
+    validated_until: 2024      # later years use the interim reanalysis
+    type_validated: validated_reanalysis
+    type_interim: interim_reanalysis
+    try_area: true             # ask ADS for a Spain sub-area; if refused, the full domain is downloaded and cropped
+    area: [44.0, -18.5, 27.5, 4.6]
+  gisco:
+    url: https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_2021_4326_LEVL_3.geojson
+  popgrid:
+    primary: census2021        # census2021 (Eurostat 1-km grid with 65+) | ghsl (modelled, as Ballester et al.)
+    ine_tolerance: 0.10        # per province, census grid total must match INE within 10%, else GHSL is used
+    compare_ghsl: true         # also keep GHSL points for the weighting-agreement check (exposure-check)
+    coast_snap_km: 2.0         # populated cells just outside the (generalised) coastline -> nearest province
+  census_grid:                 # Eurostat Census 2021 population grid, 1 km, EPSG:3035 (V3: 2026 release)
+    url: https://gisco-services.ec.europa.eu/census/2021/Eurostat_Census-GRID_2021_V3.zip
+  dem:                         # ETOPO 2022 30" surface elevation (NOAA ERDDAP subset), lapse-rate diagnostic
+    erddap: https://oceanwatch.pfeg.noaa.gov/noaa_wide/erddap/griddap/ETOPO_2022_v1_30s.nc
+  aemet:                       # optional station check: free key from opendata.aemet.es in ~/.aemetrc ("key: ...")
+    enabled: true              # skipped cleanly without a key
+    api: https://opendata.aemet.es/opendata/api
+    stations_per_province: 2
+    chunk_months: 6            # AEMET serves at most ~6 months of daily data per request
+    years: [2018, 2019, 2022, 2023]
+  covid:                       # ISCIII/RENAVE: COVID-19 deaths by province of residence, sex, age and date of death
+    url: https://cnecovid.isciii.es/covid19/resources/casos_hosp_uci_def_sexo_edad_provres.csv
+  ghsl:
+    url: https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_4326_30ss/V1-0/GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.zip
+  ine:
+    population_table: 56950    # Población residente por fecha, sexo y grupo de edad (provincias), ECP
+    edes_table: 46318          # Defunciones semanales (EDeS), provincias
+    api: https://servicios.ine.es/wstempus/js/es/DATOS_TABLA/{table}?tip=AM&nult=0
+  eurostat:                    # population fallback (NUTS3 by sex and 5-year age group)
+    population_url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_r_pjangrp3/A.NR..{sex}..ES?format=SDMX-CSV&compressed=false
+  flu:
+    enabled: false             # only national weekly ILI/ARI (ERVISS) is openly downloadable
+    url: https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/ILIARIRates.csv
+  tigge:
+    dataset: tigge-forecasts
+    params: {"167": t2m, "168": d2m, "121": tmax6, "122": tmin6, "165": u10, "166": v10}
+    grid: "0.5/0.5"
+    area: "44/-18.5/27.5/4.5"
+    steps: "6/to/360/by/6"       # 121/122 (max/min over the previous 6 h) are undefined at step 0
+    months: [6, 7, 8, 9]       # forecast evaluation season (set [1..12] for heat AND cold)
+    years: [2023, 2024, 2025, 2026]   # test years of the forecast folds (2022 is a COVID year: not evaluated)
+    weekdays: [0, 3]           # start dates on Mondays and Thursdays ("all" = daily: ~4x the requests)
+    warmup_days: 35            # start dates before each season for the bias correction
+    types: [pf]                # perturbed members only (add cf for the control run: 2 requests per date)
+    members: 50
+  opendata:
+    model: ifs
+    resol: 0p25
+
+exposure:
+  max_missing_hours: 6     # a downloaded month with more hours missing in every province is NOT accepted (rerun)
+  min_hours_per_day: 20    # a local day needs >= 20 valid hourly values (else NaN)
+  latency_days: 6          # only complete months ending >= 6 days ago are downloaded (ERA5-Land/ERA5T lag ~5 days)
+  age_weights: true        # also compute exposures weighted by residents aged 65+ (*_65 columns)
+  lapse_rate:
+    diagnostic: true       # elevation of where people live vs the grid cells used (exposure-check)
+    apply: false           # true: shift temperatures by -gamma * dz per province (sensitivity run)
+    gamma_k_per_km: 6.5
+  day_night: true          # daytime = sunrise..sunset (NOAA solar algorithm per province and day)
+  local_time: true         # daily aggregation by local civil day (deaths are by local date)
+  humidex: true
+  wind: true
+  pollutants: true
+  utci: true
+
+panel:
+  subgroups:               # main analysis + MoMo-supported strata (sums of disjoint age groups only)
+    # weights: pop65 -> exposures weighted by where residents aged 65+ live (Census 2021 grid); default pop
+    all: {sex: all, age: all}
+    men: {sex: M, age: all}
+    women: {sex: F, age: all}
+    age_lt65: {sex: all, age: ["0-14", "15-44", "45-64"]}
+    age_65p: {sex: all, age: ["65-74", "75-84", "+85"], weights: pop65}
+    age_65_74: {sex: all, age: ["65-74"], weights: pop65}
+    age_75_84: {sex: all, age: ["75-84"], weights: pop65}
+    age_85p: {sex: all, age: ["+85"], weights: pop65}
+  max_lag: 21
+
+folds:
+  test_years: [2018, 2019, 2023, 2024, 2025, 2026]
+  min_train_years: 3
+
+dlnm:
+  engine: auto             # auto (R when available, else Python mirror) | r | python
+  always_python: true      # also run the Python mirror when R ran (cross-check; cheap)
+  var_knots_pct: [10, 75, 90]
+  lag_max: 21
+  lag_nk: 3                # internal lag knots equally spaced on the log scale (dlnm::logknots)
+  df_time_per_year: 8
+  dow: true
+  holidays: true
+  meta_predictors: [tmean_avg, tmean_iqr]
+  mmt_range_pct: [1, 99]
+  n_sim: 1000
+  joint_draws: true        # draws share the meta-regression coefficients (correct national/regional CIs)
+  mmt_uncertainty: false   # optimum located again in each draw: pushes every interval upward -> off
+  heat_cold_split: mmt     # attribution split at the MMT
+  extreme_pct: [2.5, 97.5]
+  sensitivity_n_sim: 300   # MC draws for the sensitivity variants, the period comparison and the benchmark
+  sensitivity:             # `heatmort dlnm --stage sensitivity` (job 22)
+    - {name: main}
+    - {name: lag28, lag_max: 28}                       # longer lag: cold effects, mortality displacement
+    - {name: janos_spec, years: [2015, 2019], holidays: false, meta_predictors: [tmean_avg, tmean_iqr, share80]}
+    - {name: df_time_6, df_time_per_year: 6}           # seasonal control
+    - {name: df_time_10, df_time_per_year: 10}
+
+wu:
+  humidex_knot_pct: 80     # B-spline degree 2, one knot at P80 (Wu et al. Eq. 5)
+  weekly_lags: 4
+  summer_weeks: [22, 35]
+  threshold_method: montero_oos   # montero_insample (as in the paper) | montero_oos (train years only) | percentile
+  threshold_bin_c: 2.0
+  fallback_pct: 98
+  daily_lag_max: 21
+
+models:
+  features:
+    temp_lags: 21
+    exposures: [tmean, tmax, tmin, tday, tnight, humidex_mean, ws_mean]   # panel column names
+    pollutants: [o3_mda8, pm25, pm10, no2]   # used by the '+pollution' model variants
+  gbm:
+    engine: lightgbm       # lightgbm | xgboost
+    n_estimators: 1500
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 50
+    subsample: 0.8
+    colsample_bytree: 0.8
+    early_stopping_rounds: 100
+    n_boot: 30             # block-bootstrap refits for attribution CIs
+    boot_chunk: 5          # bootstrap refits per array task
+    shap_sample: 20000
+  n_jobs: 0                # threads per model (0 = library default); jobs pass $SLURM_CPUS_PER_TASK
+  gbm_monotone:
+    enabled: true          # monotone in temperature above (heat) / below (cold) via split features
+    ref_pct: 75            # province reference percentile for the heat/cold excess features
+  ebm:
+    enabled: true
+    max_bins: 128
+    interactions: 10
+  deep:
+    enabled: true
+    models: [nhits, tft]
+    loss: negative_binomial
+    input_size: 56
+    horizon: 15
+    max_steps: 2000
+    batch_size: 32
+    accelerator: auto
+    step_size: 1           # rolling-origin step (days) within each test year
+  inla:
+    enabled: false         # optional; skipped cleanly if R-INLA is not installed
+  gbm_cb:
+    enabled: true          # LightGBM + the DLNM cross-basis of tmean as features (the DLNM as feature maker)
+  gbm_dev:
+    enabled: true          # secondary: Boudreault et al. 2023 design (LightGBM on deviations from a seasonal baseline)
+  hybrid:
+    enabled: true          # province DLNM (training years) as offset + LightGBM on everything else (prediction only)
+  automl:                  # FLAML search inside each fold (temporal hold-out = last training year)
+    enabled: true
+    estimators: [lgbm, xgboost, rf, extra_tree]
+    max_iter: 40           # trials per search (bounded by trials, not time -> reproducible)
+
+forecast:
+  horizons: [1, 2, 3, 5, 7, 10, 15]
+  emergency_quantile: 0.75
+  season_months: [6, 7, 8, 9]
+  bias_correction: bc10    # bcN: mean bias of the last N start dates with known verification (bc30 = Janoš et al. with daily starts; bc10 with twice-weekly starts) | qm | none
+  n_sim: 100
+
+validation:
+  sim:
+    n_rep: 200             # replicates per scenario on DIPC (array job)
+    scenarios: [dlnm_truth, hockey_stick, night_heat, humidity_interaction, null_compound]
+    provinces_per_rep: 52
+    reps_per_task: 5
+    methods: [dlnm, gbm, wu]
+    dlnm_n_sim: 200
+    years: [2015, 2016, 2017, 2018, 2019, 2023, 2024, 2025]
+    truth: fitted          # true curves = the fitted BLUP curves (realistic burden); 'generic' = one synthetic curve for all
+  importance:
+    repeats: 5             # shuffles per (model, fold, feature group), within province x month of the test year
+  block_days: 28           # block length for the moving-block bootstrap
+  n_boot: 1000
+  dm_lag: 14               # Newey-West lag for Diebold–Mariano
+  negative_control_lead: 7 # future temperature (t+1..t+7) as a negative-control exposure
+  leakage:                 # canary tests (`heatmort validate --part leakage`, job 54)
+    fold: 0                # the fold refitted on altered panels (its test year and every later year are altered)
+    cut_month_day: "07-15" # forecasting track: deaths after this date of the test year are scrambled
+    models: null           # null = every model of the shared comparison
+    forecast: true
+    deep: true             # N-HiTS with deep_max_steps training steps, if PyTorch is installed
+    deep_max_steps: 20
+    tolerance: 1.0e-9      # max relative change of a prediction counted as identical
+    keep_workspaces: false
+
+basque:
+  provinces: [1, 20, 48]
+  compare_mediterranean: [3, 12, 46, 30, 29]
+  foehn:
+    min_tmax_anom: 4.0     # °C above the day-of-year climatology
+    min_wind_ms: 3.0
+    max_rh: 50
+    max_duration_days: 2
+  galerna:
+    drop_c: 5.0            # temperature drop within window_h hours
+    window_h: 3
+    wind_shift_from: 270-360
+  sustained:
+    pct: 95
+    min_days: 3
+
+outcome:                   # the health outcome. Default: MoMo daily deaths from all causes (no file needed).
+  file: null               # optional daily counts by province (e.g. hospital admissions) — layout in heatmort/data/outcome.py
+  name: deaths (all causes, MoMo)
+
+inputs:                    # optional tables you fill in (templates in inputs/); rows without a value are ignored
+  health_system: inputs/health_system_indicators.csv     # capacity / vulnerability indicators by CCAA or province
+  heat_alert_thresholds: inputs/heat_alert_thresholds.csv  # official heat-health alert thresholds (Tmax) by zone
+
+epi:                       # epidemiological layer (heatmort epi): descriptives, associations, risk, similarity, modifiers,
+                           # temporal (period comparison), benchmark (published estimates), health system
+  curve_n_sim: 300         # Monte Carlo draws for the CCAA pooled curves
+  cluster_draws: 100       # Monte Carlo draws for the cluster-stability (co-assignment) check
+  kmax: 8                  # largest number of clusters tried (silhouette)
+  periods: [[2015, 2019], [2023, 2025]]   # has heat/cold sensitivity changed? (COVID years in between excluded)
+
+projections:               # future burden: CMIP6 climate change x EUROPOP2025 ageing x age-specific DLNM curves
+  enabled: true
+  dataset: projections-cmip6     # CDS; accept the dataset licence on the CDS website first
+  # GCMs (CDS names). Combinations a model does not provide are skipped and logged (outputs/projections/
+  # cmip6_availability.parquet). The set spans low (MIROC6, NorESM2) to high (IPSL, UKESM) climate sensitivity.
+  models: [mpi_esm1_2_lr, mri_esm2_0, miroc6, noresm2_mm, gfdl_esm4, cmcc_esm2, ipsl_cm6a_lr, ukesm1_0_ll, access_cm2, ec_earth3_cc]
+  experiments: [ssp1_2_6, ssp2_4_5, ssp5_8_5]
+  variables:               # short name: CDS variable (tas drives the projections, tasmax the future alert days)
+    tas: near_surface_air_temperature
+    tasmax: daily_maximum_near_surface_air_temperature
+  area: [44.5, -19.0, 27.0, 5.0]   # N, W, S, E (peninsula, Balearics, Canarias, Ceuta, Melilla)
+  year_chunks: [[2015, 2040], [2041, 2070], [2071, 2100]]
+  base_period: [2015, 2034]        # model "present" ≈ the observed 2015-2025 temperatures re-used as the base
+  periods: [[2021, 2040], [2031, 2050], [2041, 2060], [2051, 2070], [2061, 2080], [2071, 2090], [2081, 2100]]
+  map_periods: ["2041-2060", "2081-2100"]   # periods mapped in the report (AR6 mid- and end-century)
+  min_models: 3            # an experiment is reported only with at least this many GCMs
+  n_sim: 200               # Monte Carlo draws of the curves per GCM (pooled across GCMs for the ensemble CI)
+  baseline_smooth_days: 31 # smoothing of the day-of-year expected deaths
+  adaptation:              # scenarios applied to the exposure–response curves
+    none: {}
+    heat_reduced_50: {heat_factor: 0.5}     # heat risk (log RR above the MMT) halved, e.g. by prevention plans
+    mmt_shift: {shift_fraction: 1.0}        # the curve moves with the annual-mean warming (full acclimatisation)
+  demography:
+    datasets: [proj_25rp5] # Eurostat EUROPOP2025 regional baseline (NUTS 3, 5-year age groups, 2025-2100)
+    geos_per_request: 8
+    timeout_s: 300
+
+transfer_ccaa:             # leave-one-autonomous-community-out validation (deployability to a new health system)
+  models: [dlnm_blup, gbm]
+
+# ------------------------------------------------------------------------------------------------ zones, alerts and method analyses
+zones:                     # heatmort extend --part zones-* (Meteoalerta / meteosalud zones)
+  sources:
+    aemet_pdf: https://www.aemet.es/documentos/es/eltiempo/prediccion/avisos/plan_meteoalerta/detalle_municipios_zonas_meteorologicas.pdf
+    lau_url: https://gisco-services.ec.europa.eu/distribution/v2/lau/geojson/LAU_RG_01M_{year}_4326.geojson
+    lau_years: [2021, 2022, 2023]
+  override_csv: inputs/meteoalerta_zone_municipalities.csv   # used instead of the PDF when it exists
+  train_last_year: 2019    # tiers are chosen on 2015-2019 and tested on 2023-2026
+  tiers: {prealert: 1.20, alert: 1.40}   # expected province daily RR at which each tier starts
+  min_days_above: 10       # training days at or above a tier (else the tier is "not reached")
+  n_boot: 2000             # zones-bootstrap: province-season cluster bootstrap replicates
+  stations_start: "2015-01-01"   # stations-download (AEMET OpenData; key in AEMET_API_KEY or ~/.aemet_api_key)
+  stations_end: "2026-09-30"
+  stations_chunk_days: 10
+
+decision:                  # heatmort extend --part decision
+  budgets: [3, 5, 10, 20]  # alert days per province and season
+  budget_lead: 3
+  n_boot: 2000             # decision-bootstrap
+  vintage_lag_days: 60     # decision-vintage: re-level only with deaths at least this old
+
+flu:                       # flu-cold: WHO FluNet, Spain (national weekly share of specimens positive)
+  url: null                # default: the WHO FluNet public API; or save the CSV to inputs/flunet_spain.csv
+  file: inputs/flunet_spain.csv
+
+episodes:                  # heatmort extend --part episodes
+  pct: 95                  # P95 of May-Sep Tmax on the training years (AEMET heat-wave criterion)
+  min_days: 3
+  after_days: 7
+  train_last_year: 2019
+  n_sim: 500
+
+bulletin:                  # heatmort extend --part bulletin
+  source: tigge            # tigge (retro, archived ensembles) | opendata (live)
+  origin: null             # YYYY-MM-DD (null = today)
+  origins: null            # list of origins (retro batch)
+  provinces: null          # default: basque.provinces
+  max_lead: 10
+  lang: en                 # en | es
+
+methods:                   # heatmort extend --part mechanisms|weekly|precision|multiverse
+  mechanisms: {reps: 30, reps_per_task: 3}
+  weekly: {reps: 20, reps_per_task: 5, provinces: 20}
+  precision: {reps: 10, k: [1, 2, 3, 4, 5, 6, 8]}
+  multiverse: {n_chunks: 48, n_sim: 200, grid: {}}
+
+seed: 20251021

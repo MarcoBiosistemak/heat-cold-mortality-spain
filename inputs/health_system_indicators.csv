@@ -1,0 +1,39 @@
+# Health-system capacity and social-vulnerability indicators by autonomous community (CCAA), for the
+# "health-system lens" of the report (heatmort epi --part health_system,modifiers). Fill in what you have; empty
+# cells are ignored, and each column is used as soon as it has values. One row per CCAA (codes as below).
+# Use the most recent year available and note it in the README of your submission. Suggested definitions/sources:
+#   hospital_beds_per_1000        installed beds / 1,000 residents — Catálogo Nacional de Hospitales (Ministerio de Sanidad)
+#   icu_beds_per_100k             ICU beds / 100,000 — Catálogo Nacional de Hospitales / SIAE
+#   gp_per_1000                   family physicians per 1,000 assigned adults — SIAP (Sistema de Información de Atención Primaria)
+#   pc_nurses_per_1000            primary-care nurses per 1,000 assigned population — SIAP
+#   health_spending_pc_eur        public health expenditure per inhabitant (EUR) — EGSP (Estadística de Gasto Sanitario Público)
+#   primary_care_spending_pct     share of public health spending on primary care (%) — EGSP
+#   nursing_home_places_per_100_65 residential places per 100 residents aged 65+ — IMSERSO / CSIC "Envejecimiento en red"
+#   home_care_65_pct              home-care (SAD) coverage of residents aged 65+ (%) — IMSERSO
+#   income_pc_eur                 mean net income per person (EUR) — INE ECV / Atlas de Distribución de Renta de los Hogares
+#   arope_pct                     at-risk-of-poverty-or-social-exclusion rate (%) — INE ECV
+#   living_alone_65_pct           residents aged 65+ living alone (%) — INE Censo 2021
+#   cannot_keep_warm_pct          population unable to keep the home adequately warm (%) — INE ECV
+#   ac_households_pct             households with air conditioning (%) — latest INE household survey with that item
+#   regional_heat_plan            1 = the CCAA runs its own heat-health plan / thresholds on top of the national plan, 0 = no
+# Long format is also accepted: columns level (ccaa|prov), code, indicator, value, year, unit, source.
+ccaa,ccaa_name,health_service,hospital_beds_per_1000,icu_beds_per_100k,gp_per_1000,pc_nurses_per_1000,health_spending_pc_eur,primary_care_spending_pct,nursing_home_places_per_100_65,home_care_65_pct,income_pc_eur,arope_pct,living_alone_65_pct,cannot_keep_warm_pct,ac_households_pct,regional_heat_plan
+AN,Andalucía,SAS,,,,,,,,,,,,,,
+AR,Aragón,SALUD,,,,,,,,,,,,,,
+AS,Asturias,SESPA,,,,,,,,,,,,,,
+IB,Illes Balears,IB-Salut,,,,,,,,,,,,,,
+CN,Canarias,SCS,,,,,,,,,,,,,,
+CB,Cantabria,SCS (Cantabria),,,,,,,,,,,,,,
+CL,Castilla y León,SACYL,,,,,,,,,,,,,,
+CM,Castilla-La Mancha,SESCAM,,,,,,,,,,,,,,
+CT,Cataluña,CatSalut/ICS,,,,,,,,,,,,,,
+VC,Comunitat Valenciana,Conselleria de Sanitat (GVA),,,,,,,,,,,,,,
+EX,Extremadura,SES,,,,,,,,,,,,,,
+GA,Galicia,SERGAS,,,,,,,,,,,,,,
+MD,Madrid,SERMAS,,,,,,,,,,,,,,
+MC,Murcia,SMS,,,,,,,,,,,,,,
+NC,Navarra,SNS-O,,,,,,,,,,,,,,
+PV,País Vasco,Osakidetza,,,,,,,,,,,,,,
+RI,La Rioja,SERIS,,,,,,,,,,,,,,
+CE,Ceuta,INGESA,,,,,,,,,,,,,,
+ML,Melilla,INGESA,,,,,,,,,,,,,,

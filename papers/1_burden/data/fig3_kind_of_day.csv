@@ -1,0 +1,4 @@
+kind,pct_of_days,pct_of_heat_deaths,heat_deaths
+optimum to P90,31.52,31.0,26540.5
+P90 to P97.5,7.5,40.81,34942.0
+above P97.5,2.5,28.2,24144.74
