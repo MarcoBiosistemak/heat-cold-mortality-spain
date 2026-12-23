@@ -1,0 +1,3 @@
+# Deep learning (GPU jobs only). Installed by setup_login.sh AFTER torch==2.5.1 from the cu121 index,
+# with constraints-dl.txt so that pip never replaces that torch (the cu13x wheels on PyPI need a newer driver).
+neuralforecast>=1.7,<3.4
