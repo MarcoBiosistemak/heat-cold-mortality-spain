@@ -8,7 +8,7 @@ Each folder has the data (`data/`, one CSV per panel or group of panels), the sc
 | Figure 2 | How many deaths, where and when | `fig2_provinces.csv`, `fig2_years.csv` |
 | Figure 3 | Which warm days bring the deaths, and how the total depends on the optimum | `fig3_kind_of_day.csv`, `fig3_optimum_curve.csv` |
 | Figure 4 | What humidity, wind, pollution and local weather events add | `fig4_other_weather.csv` |
-| Figure 5 | The method tested where the true number is known | `fig5_known_answer.csv` |
+| Figure 5 | The method tested where the true number is known | `fig5_known_answer.csv`; all 200 runs: `simulation_standard_model_200_runs.csv` |
 
 | Paper 2 (`2_alerts/`) | What it shows | Data |
 |---|---|---|

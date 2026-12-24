@@ -104,7 +104,7 @@ def fig5():
     ax.set_yticks(y); ax.set_yticklabels(d.label); ax.set_xlim(-27, 27); ax.set_ylim(y.min() - 0.6, 1.1); ax.set_xlabel("Error in the number of heat deaths (%)\ntoo few  ←   → too many")
     ax.text(29.5, 0.95, "95% interval\ncontains the\ntrue number", fontsize=7.2, ha="center", va="bottom")
     for i, v in enumerate(d.coverage):
-        ax.text(29.5, y[i], f"{v:.0f}%", ha="center", va="center", fontsize=7.8)
+        ax.text(29.5, y[i], f"{int(v + 0.5)}%", ha="center", va="center", fontsize=7.8)
     ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, columnspacing=1.2, handletextpad=0.3); ax.spines["left"].set_visible(False); ax.tick_params(left=False)
     save(fig, F, "fig5_known_answer")
 

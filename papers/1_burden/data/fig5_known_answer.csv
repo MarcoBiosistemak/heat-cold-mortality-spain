@@ -1,9 +1,9 @@
-label,standard,machine,coverage
-World behaves as the model assumes,-2.5,-15.1,93
-Risk starts at a sharp threshold,-2.4,-12.2,90
-Temperature is measured with error,5.7,,89
-Two groups with different optimum,2.1,,98
-Heat risk falls over the years,6.1,,94
-Winter epidemics the model cannot see,-5.0,-22.3,89
-Hot nights add extra deaths,15.7,-13.0,55
-Humid heat adds extra deaths,17.9,-12.4,49
+label,standard,machine,coverage,runs
+World behaves as the model assumes,-2.3,-14.5,92.5,200
+Risk starts at a sharp threshold,-2.3,-12.3,90.5,200
+Temperature is measured with error,5.7,,89.0,100
+Two groups with different optimum,2.1,,98.0,100
+Heat risk falls over the years,6.1,,94.0,100
+Winter epidemics the model cannot see,-4.6,-21.8,89.5,200
+Hot nights add extra deaths,16.3,-12.5,55.0,200
+Humid heat adds extra deaths,17.7,-12.5,49.0,200
